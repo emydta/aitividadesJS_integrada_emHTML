@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercicio 05</title>
+</head>
+<body>
+    <h1>Lan House JS</h1>
+
+    <form action="">
+        <label for="valorEntr">Valor por 15min de Uso:</label>
+        <input type="text" id="valorEntr">
+        <br>
+        <br>
+        <label for="tempodeUso">Tempo de Uso do Cliente (min):</label>
+        <input type="text" id="tempodeUso">
+        <br>
+        <br>
+        <input type="button" id="botao" value="Calcular Valor a Pagar">
+        <br>
+        <br>
+        <span id="msgValorAPagar"></span>
+    </form>
+
+    <script>
+        let botao = document.querySelector('#botao');
+        botao.addEventListener('click', function(){
+
+            let valor = Number(document.querySelector('#valorEntr').value);
+            let tempo = Number(document.querySelector('#tempodeUso').value);
+
+            let valorpor15min = Math.ceil(tempo / 15); // Arredonda para cima
+            let valorapagar = valorpor15min * valor;
+            
+            msgValorAPagar.innerText = `Valor a Pagar R$: ${valorapagar}`;
+        })
+
+    </script>
+</body>
+</html>

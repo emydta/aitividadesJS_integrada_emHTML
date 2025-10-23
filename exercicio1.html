@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercicio 01</title>
+</head>
+<body>
+
+    <h1>Vídeo locadora</h1>
+    
+    <form action="">
+    
+        <label for="titulo">Título do filme</label>
+        <input type="text" id="titulo">
+<br>
+        <label for="duracao" >Duração (min):</label>
+        <input type="text" id="duracao">
+<br>
+        <input type="button" id="botao" value="Converter em Horas e minutos">
+<br>
+        <span id="msgTitulo"></span>
+        <br>
+        <span id="msgDuracao"></span>
+        </form>
+
+        <script>
+
+            let botao = document.querySelector('#botao');
+            botao.addEventListener('click', function(){
+  
+
+              let titulo = document.querySelector('#titulo').value;
+              let duracao = Number(document.querySelector('#duracao').value);
+
+              let horas = Math.floor(duracao / 60);
+              let minutos = duracao % 60
+
+              let msgTitulo = document.querySelector('#msgTitulo');
+              let msgDuracao = document.querySelector('#msgDuracao');
+
+              msgTitulo.innerText = `título: ${titulo}`;
+ 
+              msgDuracao.innerText  = `Duração: ${horas} hora(s) e ${minutos} min.`;
+
+
+            });
+        </script>
+
+
+</body>
+</html>

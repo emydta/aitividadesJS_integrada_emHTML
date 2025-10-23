@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercício 03</title>
+</head>
+<body>
+    <h1>Restaurante JK</h1>
+
+    <form action="">
+    <label for="">Buffet por Quilo R$:</label>
+    <input type="text" id="valorKG">
+    <br>
+    <br>
+    <label for="">Consumo do Cliente (gr):</label>
+    <input type="text" id="consumoGR">
+    <br>
+    <br>
+    <input type="button" id="botao" value="Calcular preço">
+    <br>
+    <br>
+    <span id="msgPreco"></span> <br>
+
+    </form>
+    <script>
+        let botao = document.querySelector('#botao');
+        botao.addEventListener('click', function(){
+
+            let consumo = Number(document.querySelector('#consumoGR').value);
+            let valor = Number(document.querySelector('#valorKG').value);
+
+            let preco = (consumo / 1000) * valor;
+ 
+            msgPreco.innerText = `Valor a pagar R$: ${preco}`;
+        })
+
+    </script>
+
+
+</body>
+</html>

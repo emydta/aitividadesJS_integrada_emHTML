@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercicio 06</title>
+</head>
+<body>
+    <h1>Supermercado JS</h1>
+
+    <form action="">
+        <label for="produtoNome">Produto:</label>
+        <input type="text" id="produtoNome">
+        <br>
+        <br>
+        <label for="precoProd">Preço:</label>
+        <input type="text" id="precoProd">
+        <br>
+        <br>
+        <input type="button" id="botao" value="Ver Promoção">
+        <br>
+        <br>
+        <span id="msgPromocao"></span>
+        <br>
+        <br>
+        <span id="msgValor3Prod"></span>
+    </form>
+
+    <script>
+        let botao = document.querySelector('#botao');
+        botao.addEventListener('click', function(){
+
+            let produto = document.querySelector('#produtoNome').value;
+            let preco = Number(document.querySelector('#precoProd').value);
+
+            let totalpromo = (preco * 3) - (preco / 2);
+            
+            msgPromocao.innerText = `${produto} - Promoção: Leve 3 por: ${totalpromo}`;
+            msgValor3Prod.innerText = `O 3° produto custa apenas R$: ${preco}`;
+        })
+    </script>
+</body>
+</html>

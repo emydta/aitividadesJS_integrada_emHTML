@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercicio 02</title>
+</head>
+<body>
+    <h1>Revenda de veículos</h1>
+  
+    <form action="">
+        <label for="veiculo">Veículo:</label>
+        <input type="text" id="veiculo">
+        <br>
+
+        <label for="preco">Preço:</label>
+        <input type="text" id="preco">
+        <br>
+
+        <input type="button" id="botao" value="Ver Promoção">
+        <br><br>
+
+        <span id="msgVeiculo"></span> <br>
+        <span id="msgEntrada"></span> <br>
+        <span id="msgSaldo"></span>
+    </form>
+
+    <script>
+        let botao = document.querySelector('#botao');
+        botao.addEventListener('click', function(){
+
+            let veiculo = document.querySelector('#veiculo').value;
+            let preco = Number(document.querySelector('#preco').value);
+
+            let entrada = Math.floor(preco / 2);
+            let parcRestante = Math.floor((preco - entrada) / 12);
+
+            let msgVeiculo = document.querySelector('#msgVeiculo');
+            let msgEntrada = document.querySelector('#msgEntrada');
+            let msgSaldo = document.querySelector('#msgSaldo');
+
+            msgVeiculo.innerText = `Promoção: ${veiculo}`;
+            msgEntrada.innerText = `Entrada: R$ ${entrada}`;
+            msgSaldo.innerText = `+12x de R$ ${parcRestante}`;
+        });
+    </script>
+</body>
+</html>

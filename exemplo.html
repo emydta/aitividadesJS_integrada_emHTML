@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercício DOM</title>
+</head>
+<body>
+    <h1 id="titulo">Olá, mundo!</h1>
+    <p class="texto">Este é o primeiro parágrafo</p>
+    <p class="texto">Este é o segundo parágrafo</p>
+    <div id="novaDiv"></div>
+
+    <a id="link" href="https://google.com.br"></a>
+
+    <script>
+        let titulo = document.getElementById('titulo');
+        titulo.innerText = 'Bem vindo ao meu site!';
+
+        let textos = document.getElementsByClassName('texto');
+        textos[0].style.color = 'blue';
+        textos[1].style.color = 'red';
+        textos[1].style.backgroundColor = 'yellow';
+
+        let primeiroParagrafo = document.querySelector('.texto');
+        primeiroParagrafo.innerText = 'Este é um novo texto';
+
+        let todosParagrafos = document.querySelectorAll('p');
+        console.log(`Quantidade de parágrafos: ${todosParagrafos.length}`);
+
+        let novoParagrafo = document.createElement('p');
+        novoParagrafo.innerText = 'Novo paragrafo criado dinamicamente';
+
+        let novaDiv = document.getElementById('novaDiv');
+        novaDiv.appendChild(novoParagrafo);
+
+        let link = document.getElementById('link');
+        link.setAttribute('href' )
+
+
+    </script>
+
+</body>
+</html>
